@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sistema Tienda de Ropa</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+
+<div class="login-body">
+  <div class="login-card">
+    <h2>AutoInventory</h2>
+    <input type="email" placeholder="Correo">
+    <input type="password" placeholder="Contraseña">
+    <button>Iniciar sesión</button>
+  </div>
+</div>
+
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h2>AutoInventory</h2>
+    <a class="active">Inicio</a>
+    <a>Inventario</a>
+    <a>Ventas</a>
+    <a>Reportes</a>
+    <a>Empleados</a>
+    <a>Perfil</a>
+    <a class="logout">Cerrar sesión</a>
+  </aside>
+
+  <main class="content">
+    <h1>Dashboard</h1>
+
+    <div class="cards">
+      <div class="card">
+        <h4>Ventas Hoy</h4>
+        <p>$5.950</p>
+      </div>
+      <div class="card">
+        <h4>Ingresos Semanales</h4>
+        <p>$56.770</p>
+      </div>
+      <div class="card alert">
+        <h4>Bajo Stock</h4>
+        <p>4 productos</p>
+      </div>
+      <div class="card">
+        <h4>Total Productos</h4>
+        <p>145</p>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <h3>Alertas de Inventario</h3>
+      <div class="alert-item">Camisa Azul – 8 unidades</div>
+      <div class="alert-item">Jeans Azul – 5 unidades</div>
+    </div>
+
+    <h1>Inventario</h1>
+    <input class="search" placeholder="Buscar producto">
+
+    <table>
+      <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Talla</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+        <th>Estado</th>
+      </tr>
+      <tr>
+        <td>CAM001</td>
+        <td>Camisa Casual Azul</td>
+        <td>Camisa</td>
+        <td>L</td>
+        <td>$380</td>
+        <td class="low">8</td>
+        <td>Bajo stock</td>
+      </tr>
+    </table>
+
+    <h1>Ventas</h1>
+    <div class="cards">
+      <div class="card">
+        <h4>Más vendido</h4>
+        <p>Jeans Azul</p>
+      </div>
+      <div class="card">
+        <h4>Menos vendido</h4>
+        <p>Camisa Blanca</p>
+      </div>
+    </div>
+
+   
+    <h1>Reportes</h1>
+    <div class="cards">
+      <div class="card">
+        <h4>Ventas Diarias</h4>
+        <p>$5.950</p>
+      </div>
+      <div class="card">
+        <h4>Ventas Mensuales</h4>
+        <p>$120.000</p>
+      </div>
+    </div>
+
+    
+    <h1>Empleados</h1>
+    <table>
+      <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Rol</th>
+      </tr>
+      <tr>
+        <td>Carlos Rodríguez</td>
+        <td>admin@tienda.com</td>
+        <td class="role admin">Administrador</td>
+      </tr>
+      <tr>
+        <td>María García</td>
+        <td>empleado@tienda.com</td>
+        <td class="role employee">Empleado</td>
+      </tr>
+    </table>
+
+  </main>
+</div>
+
+</body>
+</html>
