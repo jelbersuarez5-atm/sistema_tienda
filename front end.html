@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,17 +8,26 @@
 
 <body>
 
-
+<!-- =====================
+     LOGIN
+===================== -->
 <div class="login-body">
   <div class="login-card">
     <h2>AutoInventory</h2>
-    <input type="email" placeholder="Correo">
-    <input type="password" placeholder="Contraseña">
-    <button>Iniciar sesión</button>
+
+    <form>
+      <input type="email" placeholder="Correo" required>
+      <input type="password" placeholder="Contraseña" required>
+      <button type="submit">Iniciar sesión</button>
+    </form>
+
+    <a href="#" class="forgot">¿Olvidaste tu contraseña?</a>
   </div>
 </div>
 
-
+<!-- =====================
+     DASHBOARD
+===================== -->
 <div class="layout">
 
   <aside class="sidebar">
@@ -34,6 +42,8 @@
   </aside>
 
   <main class="content">
+
+    <!-- DASHBOARD -->
     <h1>Dashboard</h1>
 
     <div class="cards">
@@ -57,10 +67,11 @@
 
     <div class="alert-box">
       <h3>Alertas de Inventario</h3>
-      <div class="alert-item">Camisa Azul – 8 unidades</div>
-      <div class="alert-item">Jeans Azul – 5 unidades</div>
+      <div class="alert-item">Camisa Azul 8 unidades</div>
+      <div class="alert-item">Jeans Azul  5 unidades</div>
     </div>
 
+    <!-- INVENTARIO -->
     <h1>Inventario</h1>
     <input class="search" placeholder="Buscar producto">
 
@@ -85,6 +96,7 @@
       </tr>
     </table>
 
+    <!-- VENTAS -->
     <h1>Ventas</h1>
     <div class="cards">
       <div class="card">
@@ -97,7 +109,7 @@
       </div>
     </div>
 
-   
+    <!-- REPORTES -->
     <h1>Reportes</h1>
     <div class="cards">
       <div class="card">
@@ -110,7 +122,7 @@
       </div>
     </div>
 
-    
+    <!-- EMPLEADOS -->
     <h1>Empleados</h1>
     <table>
       <tr>
