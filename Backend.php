@@ -1,25 +1,34 @@
 <?php
-?>
-<?php
+// ==================================
+// CONFIGURACIÓN GENERAL
+// ==================================
+header("Content-Type: application/json");
 
-
+// ==================================
+// CONEXIÓN A LA BASE DE DATOS
+// ==================================
 $conexion = new mysqli("localhost", "root", "", "tienda_ropa");
 
 if ($conexion->connect_error) {
-    die("Error de conexión");
+    echo json_encode(["error" => "Error de conexión a la base de datos"]);
+    exit;
 }
 
+// ==================================
+// OBTENER ACCIÓN
+// ==================================
+$accion = $_GET['accion'] ?? "";
 
-$accion = $_GET['accion'] ?? '';
-
-
+// ==================================
+// LOGIN
+// ==================================
 if ($accion == "login") {
 
     $correo = $_POST['correo'];
     $contraseña = $_POST['contraseña'];
 
-    $sql = "SELECT id_usuario, nombre, rol, estado 
-            FROM usuario 
+    $sql = "SELECT id_usuario, nombre, correo, rol, estado
+            FROM usuario
             WHERE correo='$correo' AND contraseña='$contraseña'";
 
     $resultado = $conexion->query($sql);
@@ -31,23 +40,51 @@ if ($accion == "login") {
     }
 }
 
+// ==================================
+// RECUPERAR CONTRASEÑA
+// ==================================
+if ($accion == "recuperar_contraseña") {
 
+    $correo = $_POST['correo'];
+
+    $sql = "SELECT id_usuario, nombre
+            FROM usuario
+            WHERE correo='$correo'";
+
+    $resultado = $conexion->query($sql);
+
+    if ($resultado->num_rows > 0) {
+        echo json_encode([
+            "mensaje" => "Solicitud enviada. Contacta al administrador para restablecer tu contraseña."
+        ]);
+    } else {
+        echo json_encode([
+            "mensaje" => "El correo no está registrado en el sistema."
+        ]);
+    }
+}
+
+// ==================================
+// EDITAR PERFIL
+// ==================================
 if ($accion == "editar_perfil") {
 
     $id = $_POST['id_usuario'];
     $nombre = $_POST['nombre'];
     $correo = $_POST['correo'];
 
-    $sql = "UPDATE usuario 
+    $sql = "UPDATE usuario
             SET nombre='$nombre', correo='$correo'
             WHERE id_usuario=$id";
 
     if ($conexion->query($sql)) {
-        echo json_encode(["mensaje" => "Perfil actualizado"]);
+        echo json_encode(["mensaje" => "Perfil actualizado correctamente"]);
     }
 }
 
-
+// ==================================
+// LISTAR PRODUCTOS
+// ==================================
 if ($accion == "listar_productos") {
 
     $sql = "SELECT * FROM producto";
@@ -61,9 +98,12 @@ if ($accion == "listar_productos") {
     echo json_encode($productos);
 }
 
+// ==================================
+// AGREGAR PRODUCTO
+// ==================================
 if ($accion == "agregar_producto") {
 
-    $sql = "INSERT INTO producto 
+    $sql = "INSERT INTO producto
     (codigo, nombre, tipo_prenda, talla, precio, cantidad, stock_minimo, estado_stock)
     VALUES (
         '{$_POST['codigo']}',
@@ -77,15 +117,17 @@ if ($accion == "agregar_producto") {
     )";
 
     if ($conexion->query($sql)) {
-        echo json_encode(["mensaje" => "Producto agregado"]);
+        echo json_encode(["mensaje" => "Producto agregado correctamente"]);
     }
 }
 
-
+// ==================================
+// ALERTAS DE STOCK BAJO
+// ==================================
 if ($accion == "alertas_stock") {
 
-    $sql = "SELECT nombre, cantidad, stock_minimo 
-            FROM producto 
+    $sql = "SELECT nombre, cantidad, stock_minimo
+            FROM producto
             WHERE cantidad <= stock_minimo";
 
     $resultado = $conexion->query($sql);
@@ -98,7 +140,9 @@ if ($accion == "alertas_stock") {
     echo json_encode($alertas);
 }
 
-
+// ==================================
+// REGISTRAR VENTA
+// ==================================
 if ($accion == "registrar_venta") {
 
     $total = $_POST['total'];
@@ -108,11 +152,13 @@ if ($accion == "registrar_venta") {
             VALUES (NOW(), $total, $id_usuario)";
 
     if ($conexion->query($sql)) {
-        echo json_encode(["mensaje" => "Venta registrada"]);
+        echo json_encode(["mensaje" => "Venta registrada correctamente"]);
     }
 }
 
-
+// ==================================
+// PRODUCTO MÁS Y MENOS VENDIDO
+// ==================================
 if ($accion == "top_ventas") {
 
     $sql = "SELECT p.nombre, SUM(dv.cantidad_vendida) AS total_vendido
@@ -134,7 +180,11 @@ if ($accion == "top_ventas") {
     ]);
 }
 
+// ==================================
+// REPORTES
+// ==================================
 
+// REPORTE DIARIO
 if ($accion == "reporte_diario") {
 
     $sql = "SELECT DATE(fecha) AS fecha, SUM(total) AS total_ventas
@@ -151,7 +201,7 @@ if ($accion == "reporte_diario") {
     echo json_encode($reporte);
 }
 
-
+// REPORTE SEMANAL
 if ($accion == "reporte_semanal") {
 
     $sql = "SELECT WEEK(fecha) AS semana, SUM(total) AS total_ventas
@@ -168,7 +218,6 @@ if ($accion == "reporte_semanal") {
     echo json_encode($reporte);
 }
 
-
 if ($accion == "reporte_mensual") {
 
     $sql = "SELECT MONTH(fecha) AS mes, SUM(total) AS total_ventas
@@ -184,5 +233,4 @@ if ($accion == "reporte_mensual") {
 
     echo json_encode($reporte);
 }
-
 ?>
